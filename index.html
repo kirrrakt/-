@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Іванова Кіра — портфоліо з кібербезпеки</title>
+  <meta name="description" content="Портфоліо досягнень: сертифікати Cisco Networking Academy, челенджі та машини Hack The Box.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="#top" class="logo">kira<span>@</span>sec</a>
+    <nav>
+      <a href="#cisco">Cisco</a>
+      <a href="#challenges">Челенджі</a>
+      <a href="#machines">Машини</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ===== Шапка ===== -->
+    <section class="hero">
+      <p class="prompt">$ whoami</p>
+      <h1>Іванова Кіра</h1>
+      <div class="buttons">
+        <a class="btn btn-main" href="https://app.hackthebox.com/users/2238210" target="_blank" rel="noopener">Профіль HTB</a>
+        <a class="btn" href="https://drive.google.com/drive/folders/1LjhguIAcGZMCAEBt0nF4-04Hd1fQzwMG" target="_blank" rel="noopener">Усі сертифікати</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b>15</b><span>сертифікатів Cisco</span></div>
+        <div class="stat"><b>10</b><span>челенджів HTB</span></div>
+        <div class="stat"><b>22</b><span>рівень на HTB</span></div>
+      </div>
+    </section>
+
+    <!-- ===== Cisco ===== -->
+    <section id="cisco">
+      <div class="section-head">
+        <h2>Сертифікати Cisco</h2>
+        <p>Cisco Networking Academy — натисніть на картку, щоб відкрити сертифікат.</p>
+      </div>
+      <div class="grid grid-certs" id="certs"></div>
+    </section>
+
+    <!-- ===== Челенджі ===== -->
+    <section id="challenges">
+      <div class="section-head">
+        <h2>Челенджі Hack The Box</h2>
+        <p>10 розв'язаних челенджів. Отримані бейджі:
+          <span class="tag">I See Movement — 10 челенджів</span>
+          <span class="tag">Powering Up — 5 челенджів</span>
+          <span class="tag">Script Kiddie</span>
+        </p>
+      </div>
+      <div class="grid grid-badges" id="challenges-list"></div>
+    </section>
+
+    <!-- ===== Машини ===== -->
+    <section id="machines">
+      <div class="section-head">
+        <h2>Активні машини Hack The Box</h2>
+        <p>Натисніть на машину, щоб відкрити її сторінку на HTB.</p>
+      </div>
+      <div class="grid grid-machines" id="machines-list"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Іванова Кіра · <a href="https://app.hackthebox.com/users/2238210" target="_blank" rel="noopener">kirrrakt на HTB</a></p>
+  </footer>
+
+<script>
+/* =====================================================
+   ДАНІ. Щоб додати щось нове, просто допишіть рядок
+   у потрібний список і збережіть файл.
+   ===================================================== */
+
+// Сертифікати Cisco: назва, дата, посилання на файл у Google Drive
+const certs = [
+  ["Computer Hardware Basics", "01.09.2026", "1uxO61HckHbkZcBev7NsaRnvTqLkau0lf"],
+  ["Operating Systems Basics", "05.09.2026", "1bICVuo3Dy_k7xBKKlu_7oq9GBEcF05CZ"],
+  ["Networking Basics", "27.04.2026", "114CPYTSV-peY0AToWyRfngIztxsgEwAy"],
+  ["Networking Devices and Initial Configuration", "17.09.2026", "1P7eVMPgHFXxvSJFIVqGEhOFnxGqzWi4T"],
+  ["Network Addressing and Basic Troubleshooting", "17.09.2026", "1_218H2Eysl8YiVDDkv7msbjyiALtvLj6"],
+  ["Network Support and Security", "18.09.2026", "1zKHPSPlhnpGtYx4m9OZ-_qhtXByBHczL"],
+  ["Getting Started with Cisco Packet Tracer", "18.09.2026", "1KN_qGZe_jTkTk0kjZpo6B_h7j7OiWbaJ"],
+  ["Exploring Networking with Cisco Packet Tracer", "18.09.2026", "1HeBTi_32ABqgd_59OfteOM4o5qzNHfgN"],
+  ["Introduction to IoT and Digital Transformation", "21.09.2026", "1WNPSxmDPgvX-BQMbKMUu6jeCmK3CwqFY"],
+  ["Exploring IoT with Cisco Packet Tracer", "21.09.2026", "1RTSJFe58sGrw3u4JGv6-8mdG5M6bJCnR"],
+  ["Introduction to Cybersecurity", "", "1zkxFGxezok1zWAxuFqwd1spco7vHE_ON"],
+  ["Ethical Hacker", "25.09.2026", "1F-JVhQAnqWvBZi6asuXAfD7OZhT4J8ik"],
+  ["Network Defense", "29.09.2026", "1Lc_4KmnIM-yPcF2ptQTk6rgj_WXghIIU"],
+  ["Cyber Threat Management", "29.09.2026", "1gHiVhXHdV2Hxt13oWW37vLtO-1ZXz_Le"],
+  ["Endpoint Security", "03.10.2026", "1Jh_d_TDejtX4MN63MAbQEmLZ3ghY9nSG"]
+];
+
+// Челенджі HTB: назва, категорія
+const challenges = [
+  ["Ether Tag", "ICS"],
+  ["The Suspicious Domain", "OSINT"],
+  ["Social Media Investigation Hub", "OSINT"],
+  ["The Puppet Master", "OSINT"],
+  ["Global Hyperlink Zone", "Quantum"],
+  ["First Contact", "Satellite"],
+  ["CubeMadness1", "GamePwn"],
+  ["Lucky Dice", "Misc"],
+  ["Forklifts R Us", "Misc"],
+  ["Last Call", "Pwn"]
+];
+
+// Активні машини HTB: назва, складність, ОС
+const machines = [
+  ["Cohort", "Easy", "Linux"],
+  ["Spindle", "Easy", "Linux"],
+  ["Touch", "Easy", "Windows"],
+  ["Unclaimed", "Medium", "Windows"],
+  ["DutyBound", "Medium", "Linux"],
+  ["Stream", "Medium", "Linux"],
+  ["Takeoff", "Hard", "Linux"],
+  ["RedEye", "Hard", "Windows"],
+  ["Handler", "Insane", "Windows"],
+  ["Autopilot", "Insane", "Windows"]
+];
+
+/* ===================== Іконки ===================== */
+const icons = {
+  OSINT:     '<circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/>',
+  ICS:       '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+  Quantum:   '<circle cx="12" cy="12" r="1.5"/><ellipse cx="12" cy="12" rx="9" ry="3.5"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(120 12 12)"/>',
+  Satellite: '<rect x="9" y="9" width="6" height="6" rx="1"/><path d="M3 6l6 3M21 18l-6-3M6 3l3 6M18 21l-3-6"/>',
+  GamePwn:   '<rect x="2" y="7" width="20" height="10" rx="4"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r=".8"/><circle cx="18" cy="13" r=".8"/>',
+  Misc:      '<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="15" r="1"/><circle cx="12" cy="12" r="1"/>',
+  Pwn:       '<path d="M4 6l6 6-6 6"/><path d="M12 18h8"/>'
+};
+const svg = (path, cls = "") =>
+  `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${path}</svg>`;
+
+const certIcon = '<path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/>';
+const machineIcon = '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M12 16v4"/><path d="M7 9l2 1.5L7 12M11 12h3"/>';
+
+/* ===================== Рендер ===================== */
+document.getElementById("certs").innerHTML = certs.map(([name, date, id], i) => `
+  <a class="card cert" href="https://drive.google.com/file/d/${id}/view" target="_blank" rel="noopener">
+    <div class="cert-icon">${svg(certIcon)}</div>
+    <div>
+      <span class="num">#${String(i + 1).padStart(2, "0")}</span>
+      <h3>${name}</h3>
+      <p>Cisco Networking Academy${date ? " · " + date : ""}</p>
+    </div>
+  </a>`).join("");
+
+document.getElementById("challenges-list").innerHTML = challenges.map(([name, cat]) => `
+  <a class="card badge cat-${cat.toLowerCase()}" href="https://app.hackthebox.com/challenges/${encodeURIComponent(name)}" target="_blank" rel="noopener">
+    <div class="hex">${svg(icons[cat] || icons.Misc)}</div>
+    <h3>${name}</h3>
+    <span class="tag">${cat}</span>
+    <span class="done">✓ розв'язано</span>
+  </a>`).join("");
+
+document.getElementById("machines-list").innerHTML = machines.map(([name, diff, os]) => `
+  <a class="card machine" href="https://app.hackthebox.com/machines/${encodeURIComponent(name)}" target="_blank" rel="noopener">
+    <div class="machine-icon">${svg(machineIcon)}</div>
+    <h3>${name}</h3>
+    <p><span class="diff diff-${diff.toLowerCase()}">${diff}</span> · ${os}</p>
+  </a>`).join("");
+</script>
+</body>
+</html>
