@@ -16,6 +16,7 @@
     <a href="#top" class="logo">kira<span>@</span>sec</a>
     <nav>
       <a href="#cisco">Cisco</a>
+      <a href="#academy">Academy</a>
       <a href="#challenges">Челенджі</a>
       <a href="#machines">Машини</a>
     </nav>
@@ -34,6 +35,7 @@
 
       <div class="stats">
         <div class="stat"><b>15</b><span>сертифікатів Cisco</span></div>
+        <div class="stat"><b>6</b><span>модулів HTB Academy</span></div>
         <div class="stat"><b>10</b><span>челенджів HTB</span></div>
         <div class="stat"><b>22</b><span>рівень на HTB</span></div>
       </div>
@@ -46,6 +48,15 @@
         <p>Cisco Networking Academy — натисніть на картку, щоб відкрити сертифікат.</p>
       </div>
       <div class="grid grid-certs" id="certs"></div>
+    </section>
+
+    <!-- ===== HTB Academy ===== -->
+    <section id="academy">
+      <div class="section-head">
+        <h2>Модулі HTB Academy</h2>
+        <p>Пройдені модулі та отримані бейджі. Натисніть на картку, щоб відкрити досягнення.</p>
+      </div>
+      <div class="grid grid-badges" id="academy-list"></div>
     </section>
 
     <!-- ===== Челенджі ===== -->
@@ -101,6 +112,17 @@ const certs = [
   ["Endpoint Security", "03.10.2026", "1Jh_d_TDejtX4MN63MAbQEmLZ3ghY9nSG"]
 ];
 
+// Модулі HTB Academy: назва, номер модуля, файл бейджа, назва бейджа
+const academyUser = "1754231";
+const academy = [
+  ["Setting Up", 87, "start-building-your-arsenal", "Start building your arsenal"],
+  ["Linux Fundamentals", 18, "our-favorite-seabird", "Our favorite seabird"],
+  ["Windows Fundamentals", 49, "crawl-walk-run", "Crawl, walk, run"],
+  ["MacOS Fundamentals", 157, "an-apple-a-day", "An apple a day"],
+  ["Introduction to Networking", 34, "everything-is-connected", "Everything is connected"],
+  ["Intro to Network Traffic Analysis", 81, "lurk-in-the-packets", "Lurk in the packets"]
+];
+
 // Челенджі HTB: назва, категорія
 const challenges = [
   ["Ether Tag", "ICS"],
@@ -154,6 +176,14 @@ document.getElementById("certs").innerHTML = certs.map(([name, date, id], i) => 
       <h3>${name}</h3>
       <p>Cisco Networking Academy${date ? " · " + date : ""}</p>
     </div>
+  </a>`).join("");
+
+document.getElementById("academy-list").innerHTML = academy.map(([name, id, file, badge]) => `
+  <a class="card badge academy" href="https://academy.hackthebox.com/achievement/${academyUser}/${id}" target="_blank" rel="noopener">
+    <img class="badge-img" src="https://static.hackthebox.com/academy/badges/${file}.png" alt="Бейдж ${badge}" loading="lazy" referrerpolicy="no-referrer">
+    <h3>${name}</h3>
+    <span class="tag">${badge}</span>
+    <span class="done">✓ пройдено</span>
   </a>`).join("");
 
 document.getElementById("challenges-list").innerHTML = challenges.map(([name, cat]) => `
