@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Іванова Кіра — портфоліо з кібербезпеки</title>
+  <meta name="description" content="Портфоліо досягнень: сертифікати Cisco Networking Academy, челенджі та машини Hack The Box.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="#top" class="logo">kira<span>@</span>sec</a>
+    <nav class="tabs" role="tablist">
+      <a href="#sem5" data-tab="sem5">5 семестр</a>
+      <a href="#sem6" data-tab="sem6">6 семестр</a>
+      <a href="#sem7" data-tab="sem7">7 семестр</a>
+      <a href="#sem8" data-tab="sem8">8 семестр</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ===== Шапка ===== -->
+    <section class="hero">
+      <p class="prompt">$ whoami</p>
+      <h1>Іванова Кіра</h1>
+      <div class="buttons">
+        <a class="btn btn-main" href="https://app.hackthebox.com/users/2238210" target="_blank" rel="noopener">Профіль HTB</a>
+        <a class="btn" href="https://drive.google.com/drive/folders/1LjhguIAcGZMCAEBt0nF4-04Hd1fQzwMG" target="_blank" rel="noopener">Усі сертифікати</a>
+      </div>
+
+    </section>
+
+    <!-- ===================== 5 СЕМЕСТР ===================== -->
+    <div class="tab-panel" id="sem5">
+      <div class="sem-head">
+        <h2 class="sem-title">5 семестр</h2>
+        <p class="sem-sub">Cisco · HTB Academy · Hack The Box</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>15</b><span>сертифікатів Cisco</span></div>
+        <div class="stat"><b>6</b><span>модулів HTB Academy</span></div>
+        <div class="stat"><b>10</b><span>челенджів HTB</span></div>
+        <div class="stat"><b>22</b><span>рівень на HTB</span></div>
+      </div>
+
+    <!-- ===== Cisco ===== -->
+    <section id="cisco">
+      <div class="section-head">
+        <h2>Сертифікати Cisco</h2>
+        <p>Cisco Networking Academy — натисніть на картку, щоб відкрити сертифікат.</p>
+      </div>
+      <div class="grid grid-certs" id="certs"></div>
+    </section>
+
+    <!-- ===== HTB Academy ===== -->
+    <section id="academy">
+      <div class="section-head">
+        <h2>Модулі HTB Academy</h2>
+        <p>Пройдені модулі та отримані бейджі. Натисніть на картку, щоб відкрити досягнення.</p>
+      </div>
+      <div class="grid grid-badges" id="academy-list"></div>
+    </section>
+
+    <!-- ===== Челенджі ===== -->
+    <section id="challenges">
+      <div class="section-head">
+        <h2>Челенджі Hack The Box</h2>
+        <p>10 розв'язаних челенджів. Отримані бейджі:
+          <span class="tag">I See Movement — 10 челенджів</span>
+          <span class="tag">Powering Up — 5 челенджів</span>
+          <span class="tag">Script Kiddie</span>
+        </p>
+      </div>
+      <div class="grid grid-badges" id="challenges-list"></div>
+    </section>
+
+    <!-- ===== Машини ===== -->
+    <section id="machines">
+      <div class="section-head">
+        <h2>Машини Hack The Box</h2>
+        <p>10 пройдених машин. Натисніть на машину, щоб відкрити досягнення.</p>
+      </div>
+      <div class="grid grid-machines" id="machines-list"></div>
+    </section>
+
+    </div>
+
+    <!-- ===================== 6–8 СЕМЕСТРИ (поки порожні) ===================== -->
+    <div class="tab-panel" id="sem6" hidden>
+      <div class="sem-head">
+        <h2 class="sem-title">6 семестр</h2>
+      </div>
+      <div class="empty">
+        <p class="prompt">$ ls achievements/</p>
+        <p>Тут поки порожньо — досягнення з'являться згодом.</p>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="sem7" hidden>
+      <div class="sem-head">
+        <h2 class="sem-title">7 семестр</h2>
+      </div>
+      <div class="empty">
+        <p class="prompt">$ ls achievements/</p>
+        <p>Тут поки порожньо — досягнення з'являться згодом.</p>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="sem8" hidden>
+      <div class="sem-head">
+        <h2 class="sem-title">8 семестр</h2>
+      </div>
+      <div class="empty">
+        <p class="prompt">$ ls achievements/</p>
+        <p>Тут поки порожньо — досягнення з'являться згодом.</p>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Іванова Кіра · <a href="https://app.hackthebox.com/users/2238210" target="_blank" rel="noopener">kirrrakt на HTB</a></p>
+  </footer>
+
+<script>
+/* =====================================================
+   ДАНІ. Щоб додати щось нове, просто допишіть рядок
+   у потрібний список і збережіть файл.
+   ===================================================== */
+
+// Сертифікати Cisco: назва, дата, посилання на файл у Google Drive
+const certs = [
+  ["Computer Hardware Basics", "01.09.2026", "1uxO61HckHbkZcBev7NsaRnvTqLkau0lf"],
+  ["Operating Systems Basics", "05.09.2026", "1bICVuo3Dy_k7xBKKlu_7oq9GBEcF05CZ"],
+  ["Networking Basics", "27.04.2026", "114CPYTSV-peY0AToWyRfngIztxsgEwAy"],
+  ["Networking Devices and Initial Configuration", "17.09.2026", "1P7eVMPgHFXxvSJFIVqGEhOFnxGqzWi4T"],
+  ["Network Addressing and Basic Troubleshooting", "17.09.2026", "1_218H2Eysl8YiVDDkv7msbjyiALtvLj6"],
+  ["Network Support and Security", "18.09.2026", "1zKHPSPlhnpGtYx4m9OZ-_qhtXByBHczL"],
+  ["Getting Started with Cisco Packet Tracer", "18.09.2026", "1KN_qGZe_jTkTk0kjZpo6B_h7j7OiWbaJ"],
+  ["Exploring Networking with Cisco Packet Tracer", "18.09.2026", "1HeBTi_32ABqgd_59OfteOM4o5qzNHfgN"],
+  ["Introduction to IoT and Digital Transformation", "21.09.2026", "1WNPSxmDPgvX-BQMbKMUu6jeCmK3CwqFY"],
+  ["Exploring IoT with Cisco Packet Tracer", "21.09.2026", "1RTSJFe58sGrw3u4JGv6-8mdG5M6bJCnR"],
+  ["Introduction to Cybersecurity", "", "1zkxFGxezok1zWAxuFqwd1spco7vHE_ON"],
+  ["Ethical Hacker", "25.09.2026", "1F-JVhQAnqWvBZi6asuXAfD7OZhT4J8ik"],
+  ["Network Defense", "29.09.2026", "1Lc_4KmnIM-yPcF2ptQTk6rgj_WXghIIU"],
+  ["Cyber Threat Management", "29.09.2026", "1gHiVhXHdV2Hxt13oWW37vLtO-1ZXz_Le"],
+  ["Endpoint Security", "03.10.2026", "1Jh_d_TDejtX4MN63MAbQEmLZ3ghY9nSG"]
+];
+
+// Модулі HTB Academy: назва, номер модуля, файл бейджа, назва бейджа
+const academyUser = "1754231";
+const academy = [
+  ["Setting Up", 87, "start-building-your-arsenal", "Start building your arsenal"],
+  ["Linux Fundamentals", 18, "our-favorite-seabird", "Our favorite seabird"],
+  ["Windows Fundamentals", 49, "crawl-walk-run", "Crawl, walk, run"],
+  ["MacOS Fundamentals", 157, "an-apple-a-day", "An apple a day"],
+  ["Introduction to Networking", 34, "everything-is-connected", "Everything is connected"],
+  ["Intro to Network Traffic Analysis", 81, "lurk-in-the-packets", "Lurk in the packets"]
+];
+
+// Челенджі HTB: назва, категорія
+const challenges = [
+  ["Ether Tag", "ICS"],
+  ["The Suspicious Domain", "OSINT"],
+  ["Social Media Investigation Hub", "OSINT"],
+  ["The Puppet Master", "OSINT"],
+  ["Global Hyperlink Zone", "Quantum"],
+  ["First Contact", "Satellite"],
+  ["CubeMadness1", "GamePwn"],
+  ["Lucky Dice", "Misc"],
+  ["Forklifts R Us", "Misc"],
+  ["Last Call", "Pwn"]
+];
+
+// Пройдені машини HTB: назва, складність, ОС, дата, ID машини (з посилання на досягнення), файл іконки
+const machineUser = "2247256";
+const avatarCdn = "https://cdn.services-k8s.prod.aws.htb.systems/content/machines/avatar/";
+const machines = [
+  ["Stream",     "Medium", "Linux",   "27.11.2026", 990, "a2cc2e41-9160-4e35-9d3f-8eb1e98cdf77-1789978330"],
+  ["Touch",      "Easy",   "Windows", "24.11.2026", 987, "a2cc2bba-5e0b-41f2-842e-2f3d3cee8d22-1789977906"],
+  ["Layover",    "Medium", "Linux",   "27.11.2026", 984, "a2cc2776-5507-42ae-b9d0-3346ff823ce7-1789977190"],
+  ["Management", "Easy",   "Linux",   "25.11.2026", 981, "a261b8b2-9dd5-4958-aaac-ca53661ab002-1785405942"],
+  ["Bedside",    "Medium", "Linux",   "26.11.2026", 927, "a1fb2f81-e429-48e1-b8b4-3eb33f64aec3-1781002059"],
+  ["Paperwork",  "Easy",   "Linux",   "25.11.2026", 921, "a1ee24ec-e2f1-4c61-88ca-9d7d4d296251-1780441937"],
+  ["Connected",  "Easy",   "Linux",   "24.11.2026", 906, "a1e14c0a-2ce3-44f2-a101-f0415bb1e577-1779890154"],
+  ["Cap",        "Easy",   "Linux",   "24.11.2026", 351, "9e4d90d2-73c7-4da0-a15f-662bbc048868"],
+  ["DutyBound",  "Medium", "Linux",   "25.11.2026", 999, "a2ccb5d6-1b4e-4e64-bbd0-30ae061102ed-1790001077"],
+  ["TwoMillion", "Easy",   "Linux",   "25.11.2026", 547, "9e4d90cd-c843-47e4-97f7-c0a2d69b78ce"]
+];
+
+/* ===================== Іконки ===================== */
+const icons = {
+  OSINT:     '<circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/>',
+  ICS:       '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+  Quantum:   '<circle cx="12" cy="12" r="1.5"/><ellipse cx="12" cy="12" rx="9" ry="3.5"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(120 12 12)"/>',
+  Satellite: '<rect x="9" y="9" width="6" height="6" rx="1"/><path d="M3 6l6 3M21 18l-6-3M6 3l3 6M18 21l-3-6"/>',
+  GamePwn:   '<rect x="2" y="7" width="20" height="10" rx="4"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r=".8"/><circle cx="18" cy="13" r=".8"/>',
+  Misc:      '<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="15" r="1"/><circle cx="12" cy="12" r="1"/>',
+  Pwn:       '<path d="M4 6l6 6-6 6"/><path d="M12 18h8"/>'
+};
+const svg = (path, cls = "") =>
+  `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${path}</svg>`;
+
+const certIcon = '<path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/>';
+const machineIcon = '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M12 16v4"/><path d="M7 9l2 1.5L7 12M11 12h3"/>';
+
+/* ===================== Рендер ===================== */
+document.getElementById("certs").innerHTML = certs.map(([name, date, id], i) => `
+  <a class="card cert" href="https://drive.google.com/file/d/${id}/view" target="_blank" rel="noopener">
+    <div class="cert-icon">${svg(certIcon)}</div>
+    <div>
+      <span class="num">#${String(i + 1).padStart(2, "0")}</span>
+      <h3>${name}</h3>
+      <p>Cisco Networking Academy${date ? " · " + date : ""}</p>
+    </div>
+  </a>`).join("");
+
+document.getElementById("academy-list").innerHTML = academy.map(([name, id, file, badge]) => `
+  <a class="card badge academy" href="https://academy.hackthebox.com/achievement/${academyUser}/${id}" target="_blank" rel="noopener">
+    <img class="badge-img" src="https://static.hackthebox.com/academy/badges/${file}.png" alt="Бейдж ${badge}" loading="lazy" referrerpolicy="no-referrer">
+    <h3>${name}</h3>
+    <span class="tag">${badge}</span>
+    <span class="done">✓ пройдено</span>
+  </a>`).join("");
+
+document.getElementById("challenges-list").innerHTML = challenges.map(([name, cat]) => `
+  <a class="card badge cat-${cat.toLowerCase()}" href="https://app.hackthebox.com/challenges/${encodeURIComponent(name)}" target="_blank" rel="noopener">
+    <div class="hex">${svg(icons[cat] || icons.Misc)}</div>
+    <h3>${name}</h3>
+    <span class="tag">${cat}</span>
+    <span class="done">✓ розв'язано</span>
+  </a>`).join("");
+
+document.getElementById("machines-list").innerHTML = machines.map(([name, diff, os, date, id, avatar]) => `
+  <a class="card machine" href="https://labs.hackthebox.com/achievement/machine/${machineUser}/${id}" target="_blank" rel="noopener">
+    <img class="machine-avatar" src="${avatarCdn}${avatar}.png" alt="${name}" loading="lazy" referrerpolicy="no-referrer">
+    <h3>${name}</h3>
+    <p><span class="diff diff-${diff.toLowerCase()}">${diff}</span> · ${os}</p>
+    <span class="done">✓ pwned ${date}</span>
+  </a>`).join("");
+
+/* ===================== Вкладки семестрів ===================== */
+function openTab(id) {
+  if (!document.getElementById(id)) id = "sem5";
+  document.querySelectorAll(".tab-panel").forEach(p => p.hidden = p.id !== id);
+  document.querySelectorAll(".tabs a").forEach(a => a.classList.toggle("active", a.dataset.tab === id));
+}
+document.querySelectorAll(".tabs a").forEach(a => a.addEventListener("click", e => {
+  e.preventDefault();
+  history.replaceState(null, "", "#" + a.dataset.tab);
+  openTab(a.dataset.tab);
+}));
+openTab(location.hash.slice(1));
+</script>
+</body>
+</html>
