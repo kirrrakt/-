@@ -150,3 +150,29 @@ footer a { color: var(--accent); }
 
 /* Бейджі HTB Academy */
 .badge-img { width: 84px; height: 84px; object-fit: contain; filter: drop-shadow(0 4px 12px rgba(159, 239, 0, .15)); }
+
+/* ---------- Вкладки семестрів ---------- */
+.tabs a { padding: 6px 12px; border-radius: 8px; transition: .2s; white-space: nowrap; }
+.tabs a.active { background: var(--accent); color: #0d1117; font-weight: 600; }
+.tabs a.active:hover { color: #0d1117; }
+
+.hero { padding-bottom: 8px; }
+.hero .buttons { margin-bottom: 0; }
+
+.tab-panel { padding-top: 40px; }
+.sem-head { margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.sem-title { font-size: 30px; }
+.sem-title::before { content: "~/"; color: var(--accent); font-family: "JetBrains Mono", monospace; }
+.sem-sub { color: var(--muted); font-size: 14px; margin-top: 4px; }
+
+.empty {
+  margin-top: 24px; padding: 48px 24px; text-align: center; color: var(--muted);
+  border: 1px dashed var(--line); border-radius: var(--radius);
+}
+.empty .prompt { margin-bottom: 8px; }
+
+@media (max-width: 700px) {
+  .topbar { flex-direction: column; gap: 10px; }
+  .tabs { width: 100%; justify-content: space-between; gap: 4px !important; }
+  .tabs a { padding: 6px 8px; font-size: 12px; }
+}

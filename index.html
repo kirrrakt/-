@@ -14,11 +14,11 @@
 
   <header class="topbar">
     <a href="#top" class="logo">kira<span>@</span>sec</a>
-    <nav>
-      <a href="#cisco">Cisco</a>
-      <a href="#academy">Academy</a>
-      <a href="#challenges">Челенджі</a>
-      <a href="#machines">Машини</a>
+    <nav class="tabs" role="tablist">
+      <a href="#sem5" data-tab="sem5">5 семестр</a>
+      <a href="#sem6" data-tab="sem6">6 семестр</a>
+      <a href="#sem7" data-tab="sem7">7 семестр</a>
+      <a href="#sem8" data-tab="sem8">8 семестр</a>
     </nav>
   </header>
 
@@ -33,13 +33,20 @@
         <a class="btn" href="https://drive.google.com/drive/folders/1LjhguIAcGZMCAEBt0nF4-04Hd1fQzwMG" target="_blank" rel="noopener">Усі сертифікати</a>
       </div>
 
+    </section>
+
+    <!-- ===================== 5 СЕМЕСТР ===================== -->
+    <div class="tab-panel" id="sem5">
+      <div class="sem-head">
+        <h2 class="sem-title">5 семестр</h2>
+        <p class="sem-sub">Cisco · HTB Academy · Hack The Box</p>
+      </div>
       <div class="stats">
         <div class="stat"><b>15</b><span>сертифікатів Cisco</span></div>
         <div class="stat"><b>6</b><span>модулів HTB Academy</span></div>
         <div class="stat"><b>10</b><span>челенджів HTB</span></div>
         <div class="stat"><b>22</b><span>рівень на HTB</span></div>
       </div>
-    </section>
 
     <!-- ===== Cisco ===== -->
     <section id="cisco">
@@ -80,6 +87,39 @@
       </div>
       <div class="grid grid-machines" id="machines-list"></div>
     </section>
+
+    </div>
+
+    <!-- ===================== 6–8 СЕМЕСТРИ (поки порожні) ===================== -->
+    <div class="tab-panel" id="sem6" hidden>
+      <div class="sem-head">
+        <h2 class="sem-title">6 семестр</h2>
+      </div>
+      <div class="empty">
+        <p class="prompt">$ ls achievements/</p>
+        <p>Тут поки порожньо — досягнення з'являться згодом.</p>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="sem7" hidden>
+      <div class="sem-head">
+        <h2 class="sem-title">7 семестр</h2>
+      </div>
+      <div class="empty">
+        <p class="prompt">$ ls achievements/</p>
+        <p>Тут поки порожньо — досягнення з'являться згодом.</p>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="sem8" hidden>
+      <div class="sem-head">
+        <h2 class="sem-title">8 семестр</h2>
+      </div>
+      <div class="empty">
+        <p class="prompt">$ ls achievements/</p>
+        <p>Тут поки порожньо — досягнення з'являться згодом.</p>
+      </div>
+    </div>
 
   </main>
 
@@ -200,6 +240,19 @@ document.getElementById("machines-list").innerHTML = machines.map(([name, diff, 
     <h3>${name}</h3>
     <p><span class="diff diff-${diff.toLowerCase()}">${diff}</span> · ${os}</p>
   </a>`).join("");
+
+/* ===================== Вкладки семестрів ===================== */
+function openTab(id) {
+  if (!document.getElementById(id)) id = "sem5";
+  document.querySelectorAll(".tab-panel").forEach(p => p.hidden = p.id !== id);
+  document.querySelectorAll(".tabs a").forEach(a => a.classList.toggle("active", a.dataset.tab === id));
+}
+document.querySelectorAll(".tabs a").forEach(a => a.addEventListener("click", e => {
+  e.preventDefault();
+  history.replaceState(null, "", "#" + a.dataset.tab);
+  openTab(a.dataset.tab);
+}));
+openTab(location.hash.slice(1));
 </script>
 </body>
 </html>
